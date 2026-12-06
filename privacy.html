@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy · byEllen Studio</title>
+  <meta name="theme-color" content="#050605">
+  <link rel="icon" href="assets/img/duck-wash/icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="wordmark" href="index.html">byEllen</a>
+    <nav>
+      <a href="index.html" data-i18n="back_home">← Back to home</a>
+      <button type="button" class="lang" id="lang-toggle" data-i18n="lang_switch" data-i18n-aria="lang_switch_label">Türkçe</button>
+    </nav>
+  </header>
+
+  <main class="doc">
+    <!-- TODO(owner): DRAFT — have this reviewed legally, fill in the email, then delete both .draft boxes. -->
+    <article lang="en" data-lang="en">
+      <h1 class="glow">Privacy Policy</h1>
+      <p>Last updated: 6 December 2026</p>
+      <p class="draft">Draft — pending legal review. Not yet final.</p>
+
+      <p>This policy explains how byEllen Studio ("we") handles information in our mobile games, including <strong>Duck Wash 3D</strong>.</p>
+
+      <h2>What we store on your device</h2>
+      <p>Your game progress (coins, unlocked items, quests, settings such as sound) is saved locally on your device. We do not run our own servers and do not receive this data. Uninstalling the game deletes it.</p>
+
+      <h2>Advertising</h2>
+      <p>Our games show ads through <strong>Unity LevelPlay</strong> and the ad networks it works with. To show and measure ads, these partners may collect information such as your device's advertising ID, IP address, device model, operating system and how you interact with ads. Their use of this data is governed by their own privacy policies. You can reset your advertising ID or opt out of personalised ads in your device settings.</p>
+
+      <h2>In-app purchases</h2>
+      <p>Purchases are processed by Google Play or the Apple App Store. We never see your payment details; we only receive confirmation that a purchase was made.</p>
+
+      <h2>Children</h2>
+      <p>Our games are not directed at children under 13, and we do not knowingly collect personal information from them.</p>
+
+      <h2>Your rights</h2>
+      <p>Depending on where you live (for example under the GDPR or KVKK), you may have the right to access, correct or delete your personal data. Because we do not hold personal data ourselves, requests about ad data are best directed to the ad partners; we are happy to help.</p>
+
+      <h2>Changes</h2>
+      <p>We may update this policy. The date at the top shows the latest version.</p>
+
+      <h2>Contact</h2>
+      <p>Questions? Email us at <a href="mailto:you@example.com">you@example.com</a>.</p>
+    </article>
+
+    <article lang="tr" data-lang="tr" hidden>
+      <h1 class="glow">Gizlilik Politikası</h1>
+      <p>Son güncelleme: 6 Aralık 2026</p>
+      <p class="draft">Taslak — hukuki inceleme bekliyor. Henüz son hali değildir.</p>
+
+      <p>Bu politika, byEllen Studio'nun ("biz") <strong>Duck Wash 3D</strong> dahil mobil oyunlarımızda bilgileri nasıl işlediğini açıklar.</p>
+
+      <h2>Cihazınızda sakladıklarımız</h2>
+      <p>Oyun ilerlemeniz (altınlar, açılan eşyalar, görevler, ses gibi ayarlar) yalnızca cihazınızda saklanır. Kendi sunucumuz yoktur ve bu verilere erişmeyiz. Oyunu silmek bu verileri de siler.</p>
+
+      <h2>Reklamlar</h2>
+      <p>Oyunlarımız reklamları <strong>Unity LevelPlay</strong> ve onun çalıştığı reklam ağları aracılığıyla gösterir. Bu iş ortakları reklam göstermek ve ölçmek için cihazınızın reklam kimliği, IP adresi, cihaz modeli, işletim sistemi ve reklamlarla etkileşiminiz gibi bilgileri toplayabilir. Bu verilerin kullanımı kendi gizlilik politikalarına tabidir. Reklam kimliğinizi cihaz ayarlarından sıfırlayabilir veya kişiselleştirilmiş reklamları kapatabilirsiniz.</p>
+
+      <h2>Uygulama içi satın almalar</h2>
+      <p>Satın almalar Google Play veya Apple App Store tarafından işlenir. Ödeme bilgilerinizi hiçbir zaman görmeyiz; yalnızca satın alma yapıldığı bilgisini alırız.</p>
+
+      <h2>Çocuklar</h2>
+      <p>Oyunlarımız 13 yaş altı çocuklara yönelik değildir ve bilerek onlardan kişisel bilgi toplamayız.</p>
+
+      <h2>Haklarınız</h2>
+      <p>Yaşadığınız yere göre (örneğin KVKK veya GDPR kapsamında) kişisel verilerinize erişme, düzeltme veya silinmesini isteme hakkınız olabilir. Kişisel verileri kendimiz tutmadığımız için reklam verileriyle ilgili talepler en iyi reklam iş ortaklarına iletilir; bu konuda yardımcı olmaktan memnuniyet duyarız.</p>
+
+      <h2>Değişiklikler</h2>
+      <p>Bu politikayı güncelleyebiliriz. En güncel sürüm, en üstteki tarihte belirtilir.</p>
+
+      <h2>İletişim</h2>
+      <p>Sorularınız için: <a href="mailto:you@example.com">you@example.com</a></p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 byEllen Studio</span>
+    <a href="index.html" data-i18n="back_home">← Back to home</a>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script>
+    (function () {
+      var lang;
+      function apply(next) {
+        lang = next;
+        try { localStorage.setItem('lang', lang); } catch (e) {}
+        document.documentElement.lang = lang;
+        document.title = t(lang, 'privacy_title') + ' · byEllen Studio';
+        document.querySelectorAll('[data-lang]').forEach(function (a) { a.hidden = a.getAttribute('data-lang') !== lang; });
+        document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = t(lang, el.getAttribute('data-i18n')); });
+        document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(lang, el.getAttribute('data-i18n-aria'))); });
+      }
+      var stored = null;
+      try { stored = localStorage.getItem('lang'); } catch (e) {}
+      document.getElementById('lang-toggle').addEventListener('click', function () { apply(lang === 'en' ? 'tr' : 'en'); });
+      apply(pickLang(stored, navigator.languages || [navigator.language]));
+    })();
+  </script>
+</body>
+</html>
