@@ -1,7 +1,13 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { pickLang, t, STRINGS } = require('../js/i18n.js');
-const { GAMES, storeLinks } = require('../js/games.js');
+const { GAMES, storeLinks, gameCopy } = require('../js/games.js');
+
+test('gameCopy: game missing a language falls back to EN instead of crashing', () => {
+  const g = { en: { name: 'Only EN' } };
+  assert.equal(gameCopy(g, 'tr').name, 'Only EN');
+  assert.equal(gameCopy({ en: { name: 'A' }, tr: { name: 'B' } }, 'tr').name, 'B');
+});
 
 test('pickLang: valid stored choice wins', () => {
   assert.equal(pickLang('tr', ['en-US']), 'tr');

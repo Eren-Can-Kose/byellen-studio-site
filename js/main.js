@@ -37,7 +37,7 @@
   function renderGames() {
     grid.textContent = '';
     GAMES.forEach(function (game) {
-      var copy = game[lang];
+      var copy = gameCopy(game, lang);
       var li = el('li', 'card' + (game.status === 'live' ? ' card-live' : ''));
       var btn = el('button', 'card-btn');
       btn.type = 'button';
@@ -71,7 +71,7 @@
   }
 
   function fillDialog(game) {
-    var copy = game[lang];
+    var copy = gameCopy(game, lang);
     var main = document.getElementById('dlg-main');
     main.src = game.shots[0] || game.cover;
     main.alt = copy.name + ' — ' + t(lang, 'screenshot') + ' 1';

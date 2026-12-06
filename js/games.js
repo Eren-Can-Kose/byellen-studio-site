@@ -38,4 +38,8 @@ function storeLinks(game) {
   return out;
 }
 
-if (typeof module !== 'undefined') module.exports = { GAMES: GAMES, storeLinks: storeLinks };
+function gameCopy(game, lang) {
+  return game[lang] || game.en;
+}
+
+if (typeof module !== 'undefined') module.exports = { GAMES: GAMES, storeLinks: storeLinks, gameCopy: gameCopy };

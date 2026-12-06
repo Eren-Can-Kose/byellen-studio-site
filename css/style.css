@@ -17,6 +17,7 @@
   --line: #163a1c;
   --neon: #39ff6a;
   --neon-dim: #1d8a3a;
+  --neon-meta: #2bb350; /* text-safe dim green (>= 4.5:1 on the dialog bg) */
   --text: #d8ffe0;
   --muted: #8fb89a;
   --radius: 14px;
@@ -91,6 +92,8 @@ h2::after { content: ''; display: block; width: 56px; height: 3px; margin-top: 1
 
 /* Games grid */
 .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; grid-template-columns: 1fr; }
+/* 1 column: one "coming soon" card is enough */
+@media (max-width: 599px) { .grid > .card-soon ~ .card-soon { display: none; } }
 @media (min-width: 600px) { .grid { grid-template-columns: repeat(2, 1fr); } }
 /* 2 columns: drop a lone trailing "coming soon" card so the last row is never half empty */
 @media (min-width: 600px) and (max-width: 899px) { .grid > .card-soon:nth-child(odd):last-child { display: none; } }
@@ -138,7 +141,7 @@ dialog::backdrop { background: #000c; backdrop-filter: blur(4px); }
 .dlg-info h3 { font-size: clamp(38px, 5vw, 56px); padding-right: 40px; }
 .dlg-tagline { font: 600 22px var(--display); color: var(--text); margin: 10px 0 16px; }
 .dlg-info p { color: var(--muted); }
-.dlg-meta { font-size: 14px; letter-spacing: .5px; text-transform: uppercase; color: var(--neon-dim) !important; }
+.dlg-meta { font-size: 14px; letter-spacing: .5px; color: var(--neon-meta) !important; }
 
 /* Footer */
 .footer {
