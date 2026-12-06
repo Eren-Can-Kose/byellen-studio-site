@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>byEllen Studio</title>
+  <meta name="description" content="byEllen Studio — small, cozy, wildly satisfying mobile games. Home of Duck Wash 3D.">
+  <meta name="theme-color" content="#050605">
+  <link rel="icon" href="assets/img/duck-wash/icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#games" data-i18n="nav_games">Games</a>
+
+  <header class="nav">
+    <a class="wordmark" href="#top">byEllen</a>
+    <nav>
+      <a href="#games" data-i18n="nav_games">Games</a>
+      <a href="#studio" data-i18n="nav_studio">Studio</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+      <button type="button" class="lang" id="lang-toggle" data-i18n="lang_switch" data-i18n-aria="lang_switch_label">Türkçe</button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <h1 class="glow" translate="no">byEllen<br>Studio</h1>
+      <p class="tagline" data-i18n="hero_tagline">Small, cozy, wildly satisfying mobile games.</p>
+      <a class="btn" href="#games"><span data-i18n="hero_cta">See our games</span> ↓</a>
+    </section>
+
+    <section id="games" class="section">
+      <h2 data-i18n="games_title">Games</h2>
+      <ul class="grid" id="game-grid"></ul>
+    </section>
+
+    <section id="studio" class="section">
+      <h2 data-i18n="studio_title">Who we are</h2>
+      <p class="lead" data-i18n="studio_body"></p>
+    </section>
+
+    <section id="contact" class="section">
+      <h2 data-i18n="contact_title">Say hi</h2>
+      <p class="lead" data-i18n="contact_body"></p>
+      <!-- TODO(owner): replace with the studio's real email and social links -->
+      <div class="links">
+        <a class="btn btn-outline" href="mailto:you@example.com">✉ <span data-i18n="contact_email">Email us</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year">2026</span> byEllen Studio. <span data-i18n="footer_rights">All rights reserved.</span></span>
+    <a href="privacy.html" data-i18n="footer_privacy">Privacy Policy</a>
+  </footer>
+
+  <dialog id="game-dialog" aria-labelledby="dlg-name">
+    <button type="button" class="dlg-close" id="dlg-close" data-i18n-aria="close" aria-label="Close">✕</button>
+    <div class="dlg-body">
+      <div class="dlg-media">
+        <img id="dlg-main" alt="">
+        <div class="dlg-thumbs" id="dlg-thumbs"></div>
+      </div>
+      <div class="dlg-info">
+        <h3 id="dlg-name" class="glow"></h3>
+        <p id="dlg-tagline" class="dlg-tagline"></p>
+        <p id="dlg-desc"></p>
+        <p id="dlg-meta" class="dlg-meta"></p>
+        <div id="dlg-stores" class="links"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
