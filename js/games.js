@@ -18,12 +18,14 @@ var GAMES = [
       name: 'Duck Wash 3D',
       tagline: 'Scrub the ducks. Build the factory.',
       description: 'Grab your brush and scrub muddy rubber ducks until they sparkle. Unlock new tools, collect rare ducks with silly hats, take on daily quests and grow your bathroom into a fully automated duck-washing factory.',
+      genre: 'Cleaning · Tycoon',
       meta: 'Free · Android'
     },
     tr: {
       name: 'Duck Wash 3D',
       tagline: 'Ördekleri parlat, fabrikanı büyüt.',
       description: 'Fırçanı kap, çamurlu lastik ördekleri pırıl pırıl olana kadar ov. Yeni aletler aç, komik şapkalı nadir ördekleri topla, günlük görevleri tamamla ve banyonu tamamen otomatik bir ördek yıkama fabrikasına dönüştür.',
+      genre: 'Temizlik · İşletme',
       meta: 'Ücretsiz · Android'
     }
   }

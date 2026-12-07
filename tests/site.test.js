@@ -1,6 +1,25 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { pickLang, t, STRINGS } = require('../js/i18n.js');
+const { pickLang, t, STRINGS, parseStory } = require('../js/i18n.js');
+
+test('parseStory: [box] and {glow} markers become typed parts', () => {
+  assert.deepEqual(parseStory('We make [mobile games] that feel {so good}.'), [
+    { text: 'We make ', kind: 'plain' },
+    { text: 'mobile games', kind: 'box' },
+    { text: ' that feel ', kind: 'plain' },
+    { text: 'so good', kind: 'glow' },
+    { text: '.', kind: 'plain' }
+  ]);
+  assert.deepEqual(parseStory('plain only'), [{ text: 'plain only', kind: 'plain' }]);
+});
+
+test('story strings in both languages contain one box and one glow part', () => {
+  for (const lang of ['en', 'tr']) {
+    const kinds = parseStory(STRINGS[lang].story).map(p => p.kind);
+    assert.equal(kinds.filter(k => k === 'box').length, 1, lang);
+    assert.equal(kinds.filter(k => k === 'glow').length, 1, lang);
+  }
+});
 const { GAMES, storeLinks, gameCopy } = require('../js/games.js');
 
 test('gameCopy: game missing a language falls back to EN instead of crashing', () => {

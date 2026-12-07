@@ -1,9 +1,11 @@
-// Page behaviour: language, games grid, game dialog. Depends on i18n.js and games.js globals.
+// Page behaviour: language, games list, scroll story, game dialog. Depends on i18n.js and games.js globals.
 (function () {
   var lang;
   var grid = document.getElementById('game-grid');
   var dialog = document.getElementById('game-dialog');
   var openGameId = null;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.documentElement.classList.add('js');
 
   function storedLang() {
     try { return localStorage.getItem('lang'); } catch (e) { return null; }
@@ -20,6 +22,7 @@
       el.setAttribute('aria-label', t(lang, el.getAttribute('data-i18n-aria')));
     });
     renderGames();
+    renderStories();
     if (dialog.open && openGameId) fillDialog(findGame(openGameId));
   }
 
@@ -36,38 +39,87 @@
 
   function renderGames() {
     grid.textContent = '';
-    GAMES.forEach(function (game) {
+    GAMES.forEach(function (game, n) {
       var copy = gameCopy(game, lang);
-      var li = el('li', 'card' + (game.status === 'live' ? ' card-live' : ''));
-      var btn = el('button', 'card-btn');
+      var li = el('li', 'work-item');
+      var btn = el('button', 'work-btn');
       btn.type = 'button';
       btn.addEventListener('click', function () { openDialog(game.id); });
-      var img = el('img', 'card-img');
-      img.src = game.cover;
-      img.alt = '';
-      img.loading = 'lazy';
-      var body = el('div', 'card-body');
-      var head = el('div', 'card-head');
-      var icon = el('img', 'card-icon');
+      var media = el('span', 'work-media');
+      game.shots.slice(0, 3).forEach(function (src) {
+        var img = el('img', 'work-shot');
+        img.src = src;
+        img.alt = '';
+        img.loading = 'lazy';
+        media.appendChild(img);
+      });
+      var info = el('span', 'work-info');
+      info.appendChild(el('span', 'work-num', String(n + 1).padStart(2, '0')));
+      if (copy.genre) info.appendChild(el('span', 'work-genre', copy.genre));
+      var title = el('span', 'work-title');
+      var icon = el('img', 'work-icon');
       icon.src = game.icon;
       icon.alt = '';
-      head.appendChild(icon);
-      head.appendChild(el('h3', null, copy.name));
-      body.appendChild(head);
-      body.appendChild(el('p', 'card-tagline', copy.tagline));
-      body.appendChild(el('span', 'card-more', t(lang, 'details') + ' →'));
-      btn.appendChild(img);
-      btn.appendChild(body);
+      title.appendChild(icon);
+      title.appendChild(document.createTextNode(copy.name));
+      info.appendChild(title);
+      info.appendChild(el('span', 'work-tagline', copy.tagline));
+      info.appendChild(el('span', 'work-more', t(lang, 'details') + ' →'));
+      btn.appendChild(media);
+      btn.appendChild(info);
       li.appendChild(btn);
       grid.appendChild(li);
     });
-    var pad = (3 - (GAMES.length % 3)) % 3;
-    for (var i = 0; i < pad; i++) {
-      var soon = el('li', 'card card-soon');
-      soon.appendChild(el('strong', null, t(lang, 'coming_soon')));
-      soon.appendChild(el('span', null, t(lang, 'coming_soon_body')));
-      grid.appendChild(soon);
+    var soon = el('li', 'work-item work-soon');
+    soon.appendChild(el('strong', null, t(lang, 'coming_soon')));
+    soon.appendChild(el('span', null, t(lang, 'coming_soon_body')));
+    grid.appendChild(soon);
+    observeReveal();
+  }
+
+  // Sentences with [box] and {glow} parts, split into words so the story can light up word by word.
+  function renderStories() {
+    document.querySelectorAll('[data-story]').forEach(function (node) {
+      node.textContent = '';
+      parseStory(t(lang, node.getAttribute('data-story'))).forEach(function (part) {
+        var holder = part.kind === 'plain' ? node : node.appendChild(el('span', part.kind));
+        part.text.split(/(\s+)/).forEach(function (chunk) {
+          if (!chunk) return;
+          holder.appendChild(/\s/.test(chunk) ? document.createTextNode(chunk) : el('span', 'w', chunk));
+        });
+      });
+    });
+    requestAnimationFrame(function () {
+      document.querySelectorAll('[data-story] .box').forEach(function (b) {
+        b.setAttribute('data-dims', b.offsetWidth + ' × ' + b.offsetHeight);
+      });
+      updateStory();
+    });
+  }
+
+  var story = document.getElementById('studio');
+  function updateStory() {
+    var words = story.querySelectorAll('.story-text .w');
+    if (reduceMotion.matches) {
+      words.forEach(function (w) { w.classList.add('lit'); });
+      return;
     }
+    var r = story.getBoundingClientRect();
+    var span = Math.max(1, r.height - window.innerHeight);
+    var p = Math.min(1, Math.max(0, (-r.top + window.innerHeight * 0.35) / span));
+    var lit = Math.round(p * words.length * 1.15);
+    words.forEach(function (w, i) { w.classList.toggle('lit', i < lit); });
+  }
+
+  var observer = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 }) : null;
+  function observeReveal() {
+    document.querySelectorAll('.work-item:not(.in)').forEach(function (n) {
+      if (observer) observer.observe(n); else n.classList.add('in');
+    });
   }
 
   function fillDialog(game) {
@@ -124,6 +176,8 @@
   document.getElementById('lang-toggle').addEventListener('click', function () {
     applyLang(lang === 'en' ? 'tr' : 'en');
   });
+  window.addEventListener('scroll', updateStory, { passive: true });
+  window.addEventListener('resize', renderStories);
   document.getElementById('year').textContent = new Date().getFullYear();
 
   applyLang(pickLang(storedLang(), navigator.languages || [navigator.language]));
