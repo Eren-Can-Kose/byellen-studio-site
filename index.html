@@ -2,99 +2,406 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>byEllen Studio</title>
-  <meta name="description" content="byEllen Studio — small, cozy, wildly satisfying mobile games. Home of Duck Wash 3D.">
-  <meta name="theme-color" content="#050605">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>byEllen Studio — Independent Mobile Games</title>
+  <meta name="description" content="byEllen Studio makes small, tactile mobile games. Home of Duck Wash 3D and new worlds in development.">
+  <meta name="theme-color" content="#0c1722">
+  <meta property="og:title" content="byEllen Studio — Independent Mobile Games">
+  <meta property="og:description" content="Small, tactile mobile worlds. Home of Duck Wash 3D and upcoming titles from byEllen Studio.">
+  <meta property="og:type" content="website">
   <link rel="icon" href="assets/img/duck-wash/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Quicksand:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a class="skip" href="#games" data-i18n="nav_games">Games</a>
+  <a class="skip-link" href="#main" data-i18n="skip_to_content">Skip to content</a>
 
-  <header class="nav">
-    <a class="wordmark" href="#top">byEllen</a>
-    <nav>
-      <a href="#games" data-i18n="nav_games">Games</a>
-      <a href="#studio" data-i18n="nav_studio">Studio</a>
-      <a href="#faq" data-i18n="nav_faq">FAQ</a>
-      <a href="#contact" data-i18n="nav_contact">Contact</a>
-      <button type="button" class="lang" id="lang-toggle" data-i18n="lang_switch" data-i18n-aria="lang_switch_label">Türkçe</button>
-    </nav>
+  <header class="site-nav" id="site-nav">
+    <div class="site-nav__inner">
+      <a class="brand-mark" href="#top" lang="en" translate="no" aria-label="byEllen Studio">
+        <svg class="brand-mark__icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2"/>
+          <circle cx="16" cy="14" r="5" fill="#ebb17a" fill-opacity="0.88"/>
+          <path d="M5 21.5c3.5-2.2 6.8-2.2 11 0s7.5 2.2 11 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M8.5 25c2.6-1.4 5-1.4 7.5 0s4.9 1.4 7.5 0" stroke="#ebb17a" stroke-opacity="0.7" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+        <span translate="no">byEllen</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#games" data-i18n="nav_games">Games</a>
+        <a href="#upcoming" data-i18n="nav_upcoming">Upcoming</a>
+        <a href="#studio" data-i18n="nav_studio">Studio</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="lang-btn" id="lang-toggle" data-i18n="lang_switch" data-i18n-aria="lang_switch_label">Türkçe</button>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-sheet" data-i18n-aria="nav_menu_open" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <h1 class="mega" translate="no" aria-label="byEllen Studio">
-        <span class="mega-row" aria-hidden="true"><span class="l l-outline">b</span><span class="l l-pixel">y</span><span class="l l-select">E<i class="h h1"></i><i class="h h2"></i><i class="h h3"></i><i class="h h4"></i><i class="cursor"></i></span><span class="l l-chrome">l</span><span class="l l-solid">l</span><span class="l l-pixel">e</span><span class="l l-chrome">n</span></span>
-        <span class="mega-sub" aria-hidden="true">Studio</span>
-      </h1>
-      <p class="tagline" data-i18n="hero_tagline">Small, cozy, wildly satisfying mobile games.</p>
-      <a class="scroll-hint" href="#studio"><span data-i18n="scroll">Scroll</span><i></i></a>
-    </section>
+  <nav class="nav-sheet" id="nav-sheet" hidden aria-label="Mobile navigation">
+    <a href="#games" data-i18n="nav_games">Games</a>
+    <a href="#upcoming" data-i18n="nav_upcoming">Upcoming</a>
+    <a href="#studio" data-i18n="nav_studio">Studio</a>
+    <a href="#faq" data-i18n="nav_faq">FAQ</a>
+    <a href="#contact" data-i18n="nav_contact">Contact</a>
+  </nav>
 
-    <section id="studio" class="story">
-      <div class="story-pin">
-        <p class="story-text" id="story" data-story="story"></p>
-        <p class="lead story-lead" data-i18n="studio_body"></p>
+  <div id="top">
+    <!-- Full-bleed multi-layer atmospheric coastal dusk hero -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero__scene" aria-hidden="true">
+        <!-- Layer 1: Twilight stars & crescent moon -->
+        <div class="hero__layer hero__layer--sky" data-speed="0.04">
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMin slice">
+            <g class="star-twinkle-a" fill="#f9efe3">
+              <circle cx="148" cy="112" r="1.6" opacity="0.72"/>
+              <circle cx="286" cy="78" r="1.2" opacity="0.55"/>
+              <circle cx="412" cy="138" r="1.5" opacity="0.62"/>
+              <circle cx="536" cy="86" r="1.1" opacity="0.48"/>
+              <circle cx="892" cy="96" r="1.4" opacity="0.66"/>
+              <circle cx="1014" cy="144" r="1.3" opacity="0.55"/>
+              <circle cx="1238" cy="108" r="1.7" opacity="0.75"/>
+              <circle cx="1342" cy="164" r="1.2" opacity="0.52"/>
+            </g>
+            <g class="star-twinkle-b" fill="#f7dec2">
+              <circle cx="198" cy="212" r="1.3" opacity="0.45"/>
+              <circle cx="348" cy="196" r="1.1" opacity="0.4"/>
+              <circle cx="628" cy="118" r="1.2" opacity="0.45"/>
+              <circle cx="796" cy="74" r="1.5" opacity="0.6"/>
+              <circle cx="954" cy="214" r="1.2" opacity="0.42"/>
+              <circle cx="1178" cy="222" r="1.4" opacity="0.5"/>
+              <circle cx="1310" cy="84" r="1.1" opacity="0.45"/>
+            </g>
+            <!-- Delicate crescent moon -->
+            <path d="M1116 174a32 32 0 1 0 29 45 25 25 0 1 1-29-45z" fill="#f7ebd8" opacity="0.34"/>
+          </svg>
+        </div>
+
+        <!-- Layer 2: Luminous setting sun & atmospheric glow -->
+        <div class="hero__layer" data-speed="0.10">
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+            <defs>
+              <radialGradient id="sunHalo" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fff4de" stop-opacity="0.96"/>
+                <stop offset="32%" stop-color="#f7c88d" stop-opacity="0.56"/>
+                <stop offset="68%" stop-color="#df866b" stop-opacity="0.18"/>
+                <stop offset="100%" stop-color="#df866b" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="sunCore" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fffaf0"/>
+                <stop offset="100%" stop-color="#f8cb92"/>
+              </linearGradient>
+            </defs>
+            <circle cx="720" cy="512" r="275" fill="url(#sunHalo)"/>
+            <circle cx="720" cy="512" r="88" fill="url(#sunCore)"/>
+          </svg>
+        </div>
+
+        <!-- Layer 3: Drifting dusk clouds, floating lanterns & gliding coastal birds -->
+        <div class="hero__layer" data-speed="0.18">
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+            <g class="cloud-drift-slow" fill="#f4b98d" opacity="0.2">
+              <rect x="86" y="346" width="246" height="10" rx="5"/>
+              <rect x="138" y="362" width="142" height="7" rx="3.5"/>
+              <rect x="970" y="330" width="276" height="10" rx="5"/>
+              <rect x="1034" y="346" width="164" height="7" rx="3.5"/>
+            </g>
+            <g class="cloud-drift-mid" fill="#efc39c" opacity="0.16">
+              <rect x="330" y="408" width="186" height="8" rx="4"/>
+              <rect x="876" y="400" width="212" height="8" rx="4"/>
+              <rect x="610" y="368" width="120" height="6" rx="3"/>
+            </g>
+            <!-- Soft floating sky lanterns (left of sun) -->
+            <g class="lantern-bob-a" fill="#463f50" opacity="0.62">
+              <ellipse cx="478" cy="442" rx="16" ry="20"/>
+              <path d="M472 464h12l-2 7h-8z"/>
+              <line x1="474" y1="461" x2="475" y2="465" stroke="#463f50" stroke-width="1.2"/>
+              <line x1="482" y1="461" x2="481" y2="465" stroke="#463f50" stroke-width="1.2"/>
+              <circle cx="478" cy="451" r="4" fill="#f7cf97" opacity="0.65"/>
+            </g>
+            <g class="lantern-bob-b" fill="#594957" opacity="0.48">
+              <ellipse cx="526" cy="472" rx="10.5" ry="13"/>
+              <path d="M522 486h8l-1.5 5h-5z"/>
+              <circle cx="526" cy="478" r="2.6" fill="#f7cf97" opacity="0.6"/>
+            </g>
+            <!-- Gliding coastal birds near sun -->
+            <g fill="none" stroke="#2c3342" stroke-width="2" stroke-linecap="round" opacity="0.65">
+              <path d="M824 446q7-7 14 0q7-7 14 0"/>
+              <path d="M862 462q5.5-5.5 11 0q5.5-5.5 11 0"/>
+              <path d="M892 438q6-6 12 0q6-6 12 0"/>
+              <path d="M842 478q4.5-4.5 9 0q4.5-4.5 9 0"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Layer 4: Far coastal mountain ridge -->
+        <div class="hero__layer" data-speed="0.28">
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+            <path d="M0 900V590l78-44 64 26 98-62 76 34 84-38 72 28 96-54 88 46 64-24 64 24 88-46 96 54 72-28 84 38 76-34 98 62 64-26 78 44v310z" fill="#775153" opacity="0.72"/>
+          </svg>
+        </div>
+
+        <!-- Layer 5: Mid-far bathhouse cliffs, domes & arches -->
+        <div class="hero__layer" data-speed="0.42">
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+            <path d="M0 900V628l92-54 68 24 94-78 46 18v-28h14v-18l8-14 8 14v18h14v38l84 42 74-26 82 32 76-48 60 22 60-22 76 48 82-32 74 26 84-42v-34h12v-16l9-15 9 15v16h12v24l52-18 92 78 68-24 92 54v272z" fill="#32475a"/>
+            <!-- Distant aqueduct arches on right-center slope -->
+            <path d="M820 622h112v58h-12v-36a6 6 0 0 0-12 0v36h-12v-36a6 6 0 0 0-12 0v36h-12v-36a6 6 0 0 0-12 0v36h-12v-36a6 6 0 0 0-12 0v36h-12v-58z" fill="#32475a"/>
+          </svg>
+        </div>
+
+        <!-- Layer 6: Central coastal lighthouse spire, pine cliffs & cove reflection -->
+        <div class="hero__layer" data-speed="0.58">
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+            <defs>
+              <linearGradient id="coveWater" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#223a50"/>
+                <stop offset="100%" stop-color="#0c1722"/>
+              </linearGradient>
+              <linearGradient id="sunReflection" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f7c88d" stop-opacity="0.46"/>
+                <stop offset="100%" stop-color="#f7c88d" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <!-- Quiet cove horizon water -->
+            <rect x="0" y="660" width="1440" height="240" fill="url(#coveWater)"/>
+            <!-- Shimmering sunset light column on cove water -->
+            <g fill="url(#sunReflection)">
+              <rect x="656" y="668" width="128" height="4" rx="2"/>
+              <rect x="670" y="680" width="100" height="3.5" rx="2"/>
+              <rect x="684" y="692" width="72" height="3" rx="1.5"/>
+              <rect x="694" y="704" width="52" height="2.5" rx="1.5"/>
+              <rect x="702" y="716" width="36" height="2" rx="1"/>
+            </g>
+
+            <!-- Central coastal bathhouse & lighthouse silhouette against the sun -->
+            <path d="M566 672l48-58 34-20v-28h18v-24h16v-26l14-14v-28l24-38 24 38v28l14 14v26h16v24h18v28l34 20 48 58z" fill="#1b2d3f"/>
+            <!-- Delicate lighthouse finial flag -->
+            <path d="M720 436v-28m0 4l26 5-26 6" stroke="#1b2d3f" stroke-width="2.4" fill="#1b2d3f" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Warm glowing sanctuary arch windows -->
+            <g fill="#f7cb8f" opacity="0.88">
+              <path d="M715 516a5 5 0 0 1 10 0v14h-10z"/>
+              <path d="M688 552a4.5 4.5 0 0 1 9 0v14h-9z"/>
+              <path d="M743 552a4.5 4.5 0 0 1 9 0v14h-9z"/>
+              <circle cx="720" cy="482" r="3.5"/>
+            </g>
+
+            <!-- Mid-cliff pine & coastal trees -->
+            <path d="M0 688l120-76 92 28 74-52 88 46 92-12 68 58v30H0z" fill="#1b2d3f"/>
+            <path d="M1440 688l-116-74-96 26-76-54-84 44-94-10-66 56v32h532z" fill="#1b2d3f"/>
+
+            <!-- Delicate wooden suspension bridge across the cove gorge -->
+            <path d="M582 720q138 38 276 0" fill="none" stroke="#142333" stroke-width="3.5"/>
+            <g fill="#142333">
+              <rect x="626" y="728" width="8" height="12" rx="1"/>
+              <rect x="652" y="734" width="8" height="12" rx="1"/>
+              <rect x="678" y="738" width="8" height="12" rx="1"/>
+              <rect x="704" y="740" width="8" height="12" rx="1"/>
+              <rect x="728" y="740" width="8" height="12" rx="1"/>
+              <rect x="754" y="738" width="8" height="12" rx="1"/>
+              <rect x="780" y="734" width="8" height="12" rx="1"/>
+              <rect x="806" y="728" width="8" height="12" rx="1"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Layer 7: Foreground headland silhouettes (anchored at 0, melts seamlessly into #0c1722) -->
+        <div class="hero__layer hero__layer--front" data-speed="0">
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+            <!-- Left headland cliff & stylized coastal cypress -->
+            <path d="M-10 902V654l74-54 68 18 76-70 72 34 62-24 94 74 88 86 78 68 118 40 118-40 78-68 88-86 94-74 62 24 72-34 76 70 68-18 84 54v248z" fill="#0c1722"/>
+            <!-- Stylized flat-canopy coastal umbrella pines & cypresses -->
+            <g fill="#0c1722">
+              <!-- Left pine 1 -->
+              <path d="M166 616l3-38h8l3 38z"/>
+              <path d="M132 560c0-10 18-16 41-16s41 6 41 16c0 6-9 10-20 11 10 3 16 7 16 12 0 7-16 12-37 12s-37-5-37-12c0-5 6-9 16-12-11-1-20-5-20-11z"/>
+              <!-- Left cypress 2 -->
+              <path d="M350 622l2-34h6l2 34z"/>
+              <path d="M326 574c0-8 13-13 29-13s29 5 29 13c0 5-7 8-15 9 8 2 13 6 13 10 0 6-12 10-27 10s-27-4-27-10c0-4 5-8 13-10-8-1-15-4-15-9z"/>
+              <!-- Right coastal pine -->
+              <path d="M1264 628l2-32h6l2 32z"/>
+              <path d="M1240 582c0-8 13-13 29-13s29 5 29 13c0 5-6 8-14 9 7 2 12 5 12 9 0 6-12 9-27 9s-27-3-27-9c0-4 5-7 12-9-8-1-14-4-14-9z"/>
+            </g>
+            <!-- Right headland lantern spire & perched duck silhouette (byEllen Studio signature) -->
+            <path d="M1078 594v-44h11v-16l19-28 19 28v16h11v44z" fill="#0c1722"/>
+            <path d="M1098 494c0-6.5 5.2-11.5 11.6-11.5 4.9 0 9 3.1 10.6 7.4l7.4 2.2-6.5 3.8c-.4 3.7-2.4 6.9-5.4 8.9h7.6c-2.2 6.8-8.1 10.7-16.4 10.7h-10.2c-7.4 0-12.5-4.3-13.6-10.9l-1.3-7.6 8.6 3.5c3.2 1.3 6.9.4 9.2-2.2 0.8-1.3 1.4-2.8 1.4-4.3z" fill="#0c1722"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Hero title & subtitle sitting cleanly in the calm upper twilight sky -->
+      <div class="hero__title-wrap" id="hero-title-wrap">
+        <h1 class="hero__wordmark" id="hero-title" lang="en" translate="no" aria-label="byEllen Studio">
+          <span class="hero__wordmark-main" aria-hidden="true">BYELLEN</span>
+          <span class="hero__wordmark-sub" aria-hidden="true">STUDIO</span>
+        </h1>
+        <p class="hero__subtitle" id="hero-subtitle" data-i18n="hero_subtitle">Small, tactile mobile worlds.</p>
       </div>
     </section>
 
-    <section id="games" class="section">
-      <h2 data-i18n="games_title">Selected games</h2>
-      <ol class="work" id="game-grid"></ol>
-    </section>
+    <!-- Actions nestled smoothly at the foot of the hero silhouette -->
+    <div class="hero-actions-band">
+      <div class="hero-actions" id="hero-actions"></div>
+    </div>
+  </div>
 
-    <div class="marquee" aria-hidden="true"><div class="marquee-track"><span data-i18n="marquee"></span><span data-i18n="marquee"></span><span data-i18n="marquee"></span><span data-i18n="marquee"></span></div></div>
-
-    <section id="faq" class="section faq">
-      <div class="faq-head">
-        <h2 data-i18n="faq_title">Questions, answered.</h2>
-        <!-- TODO(owner): replace with the studio's real email -->
-        <p class="muted"><span data-i18n="faq_more">Anything else?</span> <a href="mailto:you@example.com">you@example.com</a></p>
-      </div>
-      <div class="faq-list">
-        <details><summary data-i18n="faq_q1"></summary><p data-i18n="faq_a1"></p></details>
-        <details><summary data-i18n="faq_q2"></summary><p data-i18n="faq_a2"></p></details>
-        <details><summary data-i18n="faq_q3"></summary><p data-i18n="faq_a3"></p></details>
-        <details><summary data-i18n="faq_q4"></summary><p data-i18n="faq_a4"></p></details>
+  <main id="main">
+    <!-- Section 1: Flagship Game Spotlight (Duck Wash 3D + future live games) -->
+    <section class="band band--deep spotlight" id="games" aria-labelledby="featured-game-title">
+      <div class="spotlight__arch" aria-hidden="true"></div>
+      <div class="band__inner--stage" id="featured-spotlight"></div>
+      <div class="more-games" id="more-games-wrap" hidden>
+        <h3 class="more-games__title" data-i18n="more_games_title">More Released Games</h3>
+        <ul class="catalog-grid" id="more-games-list"></ul>
       </div>
     </section>
 
-    <section id="contact" class="section cta">
-      <h2 class="cta-title glow" data-i18n="contact_title">Say hi.</h2>
-      <p class="lead" data-i18n="contact_body"></p>
-      <!-- TODO(owner): replace with the studio's real email and social links -->
-      <div class="links">
-        <a class="btn" href="mailto:you@example.com">✉ <span data-i18n="contact_email">Email us</span></a>
+    <!-- Section 2: Upcoming Games / Next on the Horizon -->
+    <section class="band band--main" id="upcoming" aria-labelledby="upcoming-title">
+      <div class="band__inner--stage">
+        <p class="eyebrow" data-i18n="upcoming_eyebrow">Next on the Horizon</p>
+        <h2 class="section-title" id="upcoming-title" data-i18n="upcoming_title">Upcoming Games</h2>
+        <p class="section-lead" data-i18n="upcoming_lead">We build one small world at a time. New mobile titles in development at byEllen Studio will be revealed here first.</p>
+        <ul class="horizon-grid" id="horizon-list"></ul>
+      </div>
+    </section>
+
+    <!-- Section 3: About byEllen Studio -->
+    <section class="band band--deep" id="studio" aria-labelledby="studio-title">
+      <div class="band__inner--stage">
+        <svg class="horizon-divider" viewBox="0 0 96 14" fill="none" aria-hidden="true">
+          <line x1="0" y1="7" x2="36" y2="7" stroke="currentColor" stroke-opacity="0.45"/>
+          <circle cx="48" cy="7" r="4" stroke="currentColor" stroke-width="1.2"/>
+          <circle cx="48" cy="7" r="1.5" fill="currentColor"/>
+          <line x1="60" y1="7" x2="96" y2="7" stroke="currentColor" stroke-opacity="0.45"/>
+        </svg>
+        <p class="eyebrow" data-i18n="studio_eyebrow">The Studio</p>
+        <h2 class="section-title" id="studio-title" data-i18n="studio_title">Made by byEllen Studio</h2>
+        <p class="section-lead" data-i18n="studio_body">byEllen Studio is an independent game studio making bright, easy-to-pick-up mobile games you keep coming back to. We care about the tiny details: the squeak, the sparkle and every tactile tap.</p>
+        <ul class="studio-pillars">
+          <li class="studio-pillar">
+            <h3 data-i18n="studio_p1_title">Quick to Pick Up</h3>
+            <p data-i18n="studio_p1_body">Designed for relaxed sessions on mobile with clear goals and immediate feedback.</p>
+          </li>
+          <li class="studio-pillar">
+            <h3 data-i18n="studio_p2_title">Free to Download</h3>
+            <p data-i18n="studio_p2_body">Playable from start to finish without paying, with optional ads and purchases.</p>
+          </li>
+          <li class="studio-pillar">
+            <h3 data-i18n="studio_p3_title">Saved on Your Device</h3>
+            <p data-i18n="studio_p3_body">No studio accounts or external save servers. Your game progress stays with you.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 4: Questions, Answered -->
+    <section class="band band--main" id="faq" aria-labelledby="faq-title">
+      <div class="band__inner">
+        <p class="eyebrow" data-i18n="faq_eyebrow">Questions</p>
+        <h2 class="section-title" id="faq-title" data-i18n="faq_title">Questions, Answered</h2>
+        <ul class="faq-list">
+          <li class="faq-item">
+            <h3 data-i18n="faq_q1">Are your games free?</h3>
+            <p data-i18n="faq_a1">Yes, they are free to download. Some show ads and offer optional in-app purchases, and you can play without paying.</p>
+          </li>
+          <li class="faq-item">
+            <h3 data-i18n="faq_q2">Which devices can I play on?</h3>
+            <p data-i18n="faq_a2">Our games launch on Android first. Each game section lists the platforms where it is available.</p>
+          </li>
+          <li class="faq-item">
+            <h3 data-i18n="faq_q3">Where is my progress saved?</h3>
+            <p data-i18n="faq_a3">Directly on your device. We do not run our own servers, so your save stays with you. See our privacy policy for full details.</p>
+          </li>
+          <li class="faq-item">
+            <h3 data-i18n="faq_q4">Found a bug or have an idea?</h3>
+            <p data-i18n="faq_a4">Send us an email with your device model and what happened. We read every message.</p>
+          </li>
+        </ul>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <p class="footer-statement" data-story="footer_statement"></p>
-    <nav class="footer-nav">
-      <a href="#games" data-i18n="nav_games">Games</a>
-      <a href="#studio" data-i18n="nav_studio">Studio</a>
-      <a href="#faq" data-i18n="nav_faq">FAQ</a>
-      <a href="privacy.html" data-i18n="footer_privacy">Privacy Policy</a>
-    </nav>
-    <span class="footer-copy">© <span id="year">2026</span> byEllen Studio. <span data-i18n="footer_rights">All rights reserved.</span></span>
+  <!-- Section 5: Stay in Touch & Serene Studio Crest Footer -->
+  <footer class="band band--footer" id="contact">
+    <div class="band__inner">
+      <div class="contact-box">
+        <p class="eyebrow" data-i18n="contact_eyebrow">Stay in Touch</p>
+        <h2 class="section-title" data-i18n="contact_title">Say Hello</h2>
+        <p class="section-lead" data-i18n="contact_body">Feedback, bug reports, press inquiries or an idea for our next game. We read everything.</p>
+        <!-- TODO(owner): replace with the studio's real email and social links -->
+        <div class="contact-box__actions">
+          <a class="btn btn--primary" href="mailto:you@example.com">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+            <span data-i18n="contact_email">Email byEllen Studio</span>
+          </a>
+        </div>
+      </div>
+
+      <ul class="footer-links" aria-label="Footer navigation">
+        <li><a href="#games" data-i18n="nav_games">Games</a></li>
+        <li><a href="#upcoming" data-i18n="nav_upcoming">Upcoming</a></li>
+        <li><a href="#studio" data-i18n="nav_studio">Studio</a></li>
+        <li><a href="#faq" data-i18n="nav_faq">FAQ</a></li>
+        <li><a href="privacy.html" data-i18n="footer_privacy">Privacy Policy</a></li>
+      </ul>
+
+      <div class="footer-crest">
+        <svg class="footer-crest__svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2"/>
+          <circle cx="32" cy="32" r="24" stroke="currentColor" stroke-opacity="0.2" stroke-width="1"/>
+          <circle cx="32" cy="25" r="8" fill="currentColor" fill-opacity="0.88"/>
+          <path d="M13 38c6.2-3.8 12.2-3.8 19 0s12.8 3.8 19 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M18 44c4.8-2.6 9.2-2.6 14 0s9.2 2.6 14 0" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+        <span class="footer-crest__name" lang="en" translate="no">BYELLEN STUDIO</span>
+        <p class="footer-copy">© <span id="year">2026</span> byEllen Studio. <span data-i18n="footer_rights">All rights reserved.</span></p>
+      </div>
+    </div>
   </footer>
 
-  <dialog id="game-dialog" aria-labelledby="dlg-name">
-    <button type="button" class="dlg-close" id="dlg-close" data-i18n-aria="close" aria-label="Close">✕</button>
-    <div class="dlg-body">
-      <div class="dlg-media">
-        <img id="dlg-main" alt="">
-        <div class="dlg-thumbs" id="dlg-thumbs"></div>
+  <!-- Full-resolution Screenshot Lightbox -->
+  <dialog class="site-dialog" id="gallery-dialog" aria-label="Screenshot gallery">
+    <button type="button" class="dlg-close" id="gallery-close" data-i18n-aria="close" aria-label="Close">✕</button>
+    <div class="lightbox">
+      <div class="lightbox__stage">
+        <button type="button" class="lightbox__nav" id="gallery-prev" data-i18n-aria="prev_shot" aria-label="Previous screenshot">‹</button>
+        <img class="lightbox__img" id="gallery-img" alt="">
+        <button type="button" class="lightbox__nav" id="gallery-next" data-i18n-aria="next_shot" aria-label="Next screenshot">›</button>
       </div>
-      <div class="dlg-info">
-        <h3 id="dlg-name" class="glow"></h3>
-        <p id="dlg-tagline" class="dlg-tagline"></p>
-        <p id="dlg-desc"></p>
-        <p id="dlg-meta" class="dlg-meta"></p>
-        <div id="dlg-stores" class="links"></div>
+      <p class="lightbox__counter" id="gallery-counter"></p>
+      <div class="lightbox__thumbs" id="gallery-thumbs"></div>
+    </div>
+  </dialog>
+
+  <!-- Game Details Dialog (for additional catalog titles) -->
+  <dialog class="site-dialog" id="game-dialog" aria-labelledby="dlg-name">
+    <button type="button" class="dlg-close" id="dlg-close" data-i18n-aria="close" aria-label="Close">✕</button>
+    <div class="game-dlg-body">
+      <div>
+        <img class="game-dlg-main" id="dlg-main" alt="">
+        <div class="lightbox__thumbs" id="dlg-thumbs" style="margin-top: 12px; justify-content: flex-start;"></div>
+      </div>
+      <div class="game-dlg-info">
+        <h3 id="dlg-name"></h3>
+        <p class="game-dlg-tagline" id="dlg-tagline"></p>
+        <p class="game-dlg-desc" id="dlg-desc"></p>
+        <p class="game-dlg-meta" id="dlg-meta"></p>
+        <div class="store-row" id="dlg-stores" style="justify-content: flex-start;"></div>
       </div>
     </div>
   </dialog>

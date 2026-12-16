@@ -1,9 +1,25 @@
-// The studio's games. To add a game: add an entry here and put its images in assets/img/<id>/.
-// Empty store links hide that store's button.
+// Studio game catalog.
+// To add a released or upcoming game: append an entry to GAMES and place its assets under assets/img/<id>/.
+// - status: 'live' (released) or 'upcoming' (in development / announced)
+// - featured: true pins a live game to the main showcase spotlight
+// - Empty store URLs automatically hide that store button.
+//
+// Example upcoming entry:
+// {
+//   id: 'next-game',
+//   status: 'upcoming',
+//   icon: 'assets/img/next-game/icon.png',
+//   cover: 'assets/img/next-game/cover.jpg',
+//   shots: [],
+//   links: { googlePlay: '', appStore: '' },
+//   en: { name: 'Next Game', genre: 'Genre', tagline: 'Short pitch.', description: 'Two-sentence overview.', window: 'In Development' },
+//   tr: { name: 'Sıradaki Oyun', genre: 'Tür', tagline: 'Kısa özet.', description: 'İki cümlelik tanıtım.', window: 'Geliştiriliyor' }
+// }
 var GAMES = [
   {
     id: 'duck-wash',
     status: 'live',
+    featured: true,
     icon: 'assets/img/duck-wash/icon.png',
     cover: 'assets/img/duck-wash/shot-1.jpg',
     shots: [
@@ -17,16 +33,52 @@ var GAMES = [
     en: {
       name: 'Duck Wash 3D',
       tagline: 'Scrub the ducks. Build the factory.',
-      description: 'Grab your brush and scrub muddy rubber ducks until they sparkle. Unlock new tools, collect rare ducks with silly hats, take on daily quests and grow your bathroom into a fully automated duck-washing factory.',
+      description: 'Grab your brush and scrub muddy rubber ducks until they sparkle. Unlock automated washers, collect rare ducks with silly hats, complete daily quests and grow your bathroom into a humming duck-washing factory.',
       genre: 'Cleaning · Tycoon',
-      meta: 'Free · Android'
+      meta: 'Free · Android',
+      highlights: [
+        {
+          title: 'Scrub by Hand',
+          body: 'Wash muddy ducks right in the tub until every last speck shines.'
+        },
+        {
+          title: 'Automate the Factory',
+          body: 'Unlock collectors and washers, then upgrade speed, value and parallel slots.'
+        },
+        {
+          title: 'Collect Rare Ducks',
+          body: 'Fill your shelf with rare rubber ducks wearing silly hats and golden finishes.'
+        },
+        {
+          title: 'Daily Quests',
+          body: 'Complete wash orders and seven-day reward streaks to grow faster.'
+        }
+      ]
     },
     tr: {
       name: 'Duck Wash 3D',
       tagline: 'Ördekleri parlat, fabrikanı büyüt.',
-      description: 'Fırçanı kap, çamurlu lastik ördekleri pırıl pırıl olana kadar ov. Yeni aletler aç, komik şapkalı nadir ördekleri topla, günlük görevleri tamamla ve banyonu tamamen otomatik bir ördek yıkama fabrikasına dönüştür.',
+      description: 'Fırçanı kap, çamurlu lastik ördekleri pırıl pırıl olana kadar ov. Otomatik yıkayıcıları aç, komik şapkalı nadir ördekleri topla, günlük görevleri tamamla ve banyonu tam otomatik bir ördek yıkama fabrikasına dönüştür.',
       genre: 'Temizlik · İşletme',
-      meta: 'Ücretsiz · Android'
+      meta: 'Ücretsiz · Android',
+      highlights: [
+        {
+          title: 'Elle Ovarak Temizle',
+          body: 'Çamurlu ördekleri küvette köpürtüp tek tek parlayana kadar yıka.'
+        },
+        {
+          title: 'Fabrikanı Otomatikleştir',
+          body: 'Toplayıcı ve yıkayıcıları aç; hız, değer ve paralel yuvaları yükselt.'
+        },
+        {
+          title: 'Nadir Ördekleri Topla',
+          body: 'Komik şapkalı nadir ördeklerle ve altın sürümlerle koleksiyonunu tamamla.'
+        },
+        {
+          title: 'Günlük Görevler',
+          body: 'Yıkama siparişlerini ve 7 günlük giriş ödüllerini toplayarak hızla ilerle.'
+        }
+      ]
     }
   }
 ];
@@ -34,14 +86,39 @@ var GAMES = [
 function storeLinks(game) {
   var out = [];
   ['googlePlay', 'appStore'].forEach(function (store) {
-    var url = game.links && game.links[store];
+    var url = game && game.links && game.links[store];
     if (url) out.push({ store: store, url: url });
   });
   return out;
 }
 
 function gameCopy(game, lang) {
-  return game[lang] || game.en;
+  return (game && game[lang]) || (game && game.en) || {};
 }
 
-if (typeof module !== 'undefined') module.exports = { GAMES: GAMES, storeLinks: storeLinks, gameCopy: gameCopy };
+function liveGames(list) {
+  return (list || GAMES).filter(function (g) { return g.status !== 'upcoming'; });
+}
+
+function upcomingGames(list) {
+  return (list || GAMES).filter(function (g) { return g.status === 'upcoming'; });
+}
+
+function featuredGame(list) {
+  var live = liveGames(list);
+  for (var i = 0; i < live.length; i++) {
+    if (live[i].featured) return live[i];
+  }
+  return live[0] || (list || GAMES)[0] || null;
+}
+
+if (typeof module !== 'undefined') {
+  module.exports = {
+    GAMES: GAMES,
+    storeLinks: storeLinks,
+    gameCopy: gameCopy,
+    liveGames: liveGames,
+    upcomingGames: upcomingGames,
+    featuredGame: featuredGame
+  };
+}

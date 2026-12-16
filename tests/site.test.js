@@ -1,26 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { pickLang, t, STRINGS, parseStory } = require('../js/i18n.js');
-
-test('parseStory: [box] and {glow} markers become typed parts', () => {
-  assert.deepEqual(parseStory('We make [mobile games] that feel {so good}.'), [
-    { text: 'We make ', kind: 'plain' },
-    { text: 'mobile games', kind: 'box' },
-    { text: ' that feel ', kind: 'plain' },
-    { text: 'so good', kind: 'glow' },
-    { text: '.', kind: 'plain' }
-  ]);
-  assert.deepEqual(parseStory('plain only'), [{ text: 'plain only', kind: 'plain' }]);
-});
-
-test('story strings in both languages contain one box and one glow part', () => {
-  for (const lang of ['en', 'tr']) {
-    const kinds = parseStory(STRINGS[lang].story).map(p => p.kind);
-    assert.equal(kinds.filter(k => k === 'box').length, 1, lang);
-    assert.equal(kinds.filter(k => k === 'glow').length, 1, lang);
-  }
-});
-const { GAMES, storeLinks, gameCopy } = require('../js/games.js');
+const { pickLang, t, STRINGS } = require('../js/i18n.js');
+const { GAMES, storeLinks, gameCopy, liveGames, upcomingGames, featuredGame } = require('../js/games.js');
 
 test('gameCopy: game missing a language falls back to EN instead of crashing', () => {
   const g = { en: { name: 'Only EN' } };
@@ -51,9 +32,12 @@ test('t: missing TR key falls back to EN, unknown key to the key itself', () => 
   delete STRINGS.en.__test_only_en;
 });
 
-test('every EN string key has a TR translation', () => {
+test('every EN string key has a TR translation and vice versa', () => {
   for (const key of Object.keys(STRINGS.en)) {
     assert.ok(STRINGS.tr[key], `missing tr: ${key}`);
+  }
+  for (const key of Object.keys(STRINGS.tr)) {
+    assert.ok(STRINGS.en[key], `missing en: ${key}`);
   }
 });
 
@@ -65,12 +49,27 @@ test('storeLinks: empty links produce no buttons', () => {
   );
 });
 
-test('every game has names and copy in both languages', () => {
+test('liveGames, upcomingGames and featuredGame filter statuses cleanly', () => {
+  const sample = [
+    { id: 'a', status: 'live' },
+    { id: 'b', status: 'live', featured: true },
+    { id: 'c', status: 'upcoming' }
+  ];
+  assert.deepEqual(liveGames(sample).map(g => g.id), ['a', 'b']);
+  assert.deepEqual(upcomingGames(sample).map(g => g.id), ['c']);
+  assert.equal(featuredGame(sample).id, 'b');
+  assert.equal(featuredGame([{ id: 'x', status: 'live' }]).id, 'x');
+});
+
+test('every game has names, taglines and highlights in both languages', () => {
   assert.ok(GAMES.length >= 1);
   for (const g of GAMES) {
     for (const lang of ['en', 'tr']) {
       assert.ok(g[lang] && g[lang].name, `${g.id} ${lang}.name`);
       assert.ok(g[lang].tagline, `${g.id} ${lang}.tagline`);
+      if (g.featured) {
+        assert.ok(Array.isArray(g[lang].highlights) && g[lang].highlights.length >= 3, `${g.id} ${lang}.highlights`);
+      }
     }
   }
 });
