@@ -853,7 +853,8 @@ a:hover {
   text-align: left;
 }
 
-.highlights__item h3 {
+.highlights__item h3,
+.highlights__item h4 {
   margin: 0 0 8px;
   font-family: var(--font-display);
   font-size: 19px;
@@ -1124,6 +1125,80 @@ a:hover {
 
 .horizon-card__action {
   margin-top: 8px;
+}
+
+/* Rich full-width upcoming game spotlight (e.g. Lane Heroes) */
+.horizon-feature {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: var(--max-stage);
+  margin: 0 auto;
+  padding: clamp(28px, 4.5vw, 48px) clamp(20px, 4vw, 44px);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(60% 42% at 50% 0%, rgba(235, 177, 122, 0.08), transparent 72%),
+    linear-gradient(180deg, rgba(18, 34, 50, 0.85) 0%, rgba(10, 20, 31, 0.92) 100%);
+  text-align: center;
+}
+
+.horizon-feature__head {
+  max-width: var(--max-col);
+  margin: 0 auto;
+}
+
+.horizon-feature__status {
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.horizon-feature__head .game-badge-row {
+  display: flex;
+  margin-top: 6px;
+}
+
+.horizon-feature__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.8vw, 42px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.horizon-feature__art {
+  margin: 36px auto 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  aspect-ratio: 16 / 9;
+  background: var(--bg-deep);
+  box-shadow: 0 24px 56px rgba(4, 10, 16, 0.52);
+}
+
+.horizon-feature__art img,
+.horizon-feature__art svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.horizon-feature .highlights {
+  margin-top: 40px;
+  padding-top: 32px;
+}
+
+.horizon-feature .spotlight__meta-bar {
+  margin-top: 36px;
 }
 
 /* =========================================================

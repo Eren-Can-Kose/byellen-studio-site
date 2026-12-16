@@ -1,3 +1,5 @@
+const fs = require('node:fs');
+const path = require('node:path');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { pickLang, t, STRINGS } = require('../js/i18n.js');
@@ -61,15 +63,20 @@ test('liveGames, upcomingGames and featuredGame filter statuses cleanly', () => 
   assert.equal(featuredGame([{ id: 'x', status: 'live' }]).id, 'x');
 });
 
-test('every game has names, taglines and highlights in both languages', () => {
-  assert.ok(GAMES.length >= 1);
+test('every game has names, taglines, highlights and existing local art assets', () => {
+  const root = path.resolve(__dirname, '..');
+  assert.ok(GAMES.length >= 2);
+  assert.ok(upcomingGames(GAMES).some(g => g.id === 'lane-heroes'), 'lane-heroes should be listed in upcoming games');
   for (const g of GAMES) {
+    if (g.icon) assert.ok(fs.existsSync(path.join(root, g.icon)), `missing icon: ${g.icon}`);
+    if (g.cover) assert.ok(fs.existsSync(path.join(root, g.cover)), `missing cover: ${g.cover}`);
+    for (const shot of g.shots || []) {
+      assert.ok(fs.existsSync(path.join(root, shot)), `missing shot: ${shot}`);
+    }
     for (const lang of ['en', 'tr']) {
       assert.ok(g[lang] && g[lang].name, `${g.id} ${lang}.name`);
       assert.ok(g[lang].tagline, `${g.id} ${lang}.tagline`);
-      if (g.featured) {
-        assert.ok(Array.isArray(g[lang].highlights) && g[lang].highlights.length >= 3, `${g.id} ${lang}.highlights`);
-      }
+      assert.ok(Array.isArray(g[lang].highlights) && g[lang].highlights.length >= 3, `${g.id} ${lang}.highlights`);
     }
   }
 });

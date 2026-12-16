@@ -313,6 +313,81 @@
       return;
     }
 
+    if (list.length === 1 && list[0].en && list[0].en.highlights && list[0].en.highlights.length) {
+      var solo = list[0];
+      var sCopy = gameCopy(solo, lang);
+      var feature = el('li', 'horizon-feature');
+
+      var head = el('div', 'horizon-feature__head');
+      var statusBadge = el('p', 'horizon-feature__status');
+      statusBadge.appendChild(el('span', 'horizon-card__dot'));
+      statusBadge.appendChild(document.createTextNode([sCopy.window || t(lang, 'upcoming_status'), sCopy.genre].filter(Boolean).join(' · ')));
+      head.appendChild(statusBadge);
+
+      var titleRow = el('div', 'game-badge-row');
+      if (solo.icon) {
+        var tile = el('span', 'game-icon-tile');
+        var iconImg = el('img');
+        iconImg.src = solo.icon;
+        iconImg.alt = '';
+        tile.appendChild(iconImg);
+        titleRow.appendChild(tile);
+      }
+      titleRow.appendChild(el('h3', 'horizon-feature__title', sCopy.name));
+      head.appendChild(titleRow);
+
+      if (sCopy.tagline) head.appendChild(el('p', 'spotlight__tagline', sCopy.tagline));
+      if (sCopy.description) head.appendChild(el('p', 'spotlight__desc', sCopy.description));
+      feature.appendChild(head);
+
+      var artFrame = el('div', 'horizon-feature__art');
+      if (solo.cover) {
+        var coverImg = el('img');
+        coverImg.src = solo.cover;
+        coverImg.alt = sCopy.name || '';
+        coverImg.loading = 'lazy';
+        artFrame.appendChild(coverImg);
+      } else {
+        artFrame.appendChild(createHorizonArtSvg());
+      }
+      feature.appendChild(artFrame);
+
+      if (sCopy.highlights && sCopy.highlights.length) {
+        var hList = el('ul', 'highlights');
+        sCopy.highlights.forEach(function (item) {
+          var hLi = el('li', 'highlights__item');
+          hLi.appendChild(el('h4', null, item.title));
+          hLi.appendChild(el('p', null, item.body));
+          hList.appendChild(hLi);
+        });
+        feature.appendChild(hList);
+      }
+
+      var foot = el('div', 'spotlight__meta-bar');
+      if (sCopy.meta) foot.appendChild(el('span', 'meta-pill', sCopy.meta));
+      var links = storeLinks(solo);
+      if (links.length) {
+        var sRow = el('div', 'store-row');
+        links.forEach(function (l) { sRow.appendChild(makeStoreBadge(l)); });
+        foot.appendChild(sRow);
+      } else {
+        var ctaRow = el('div', 'store-pending-row');
+        if (solo.shots && solo.shots.length) {
+          var gBtn = el('button', 'btn btn--secondary', t(lang, 'view_gallery'));
+          gBtn.type = 'button';
+          gBtn.addEventListener('click', function () { openGallery(solo, 0); });
+          ctaRow.appendChild(gBtn);
+        }
+        var follow = el('a', 'text-link', t(lang, 'upcoming_card_cta') + ' →');
+        follow.href = '#contact';
+        ctaRow.appendChild(follow);
+        foot.appendChild(ctaRow);
+      }
+      feature.appendChild(foot);
+      horizonList.appendChild(feature);
+      return;
+    }
+
     list.forEach(function (game) {
       var copy = gameCopy(game, lang);
       var li = el('li', 'horizon-card' + (list.length === 1 ? ' horizon-card--solo' : ''));

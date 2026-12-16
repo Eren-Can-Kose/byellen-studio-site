@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <!-- Twilight boss-stage sky with warm northwest sun -->
+    <linearGradient id="lhSky" x1="0.16" y1="0" x2="0.86" y2="1">
+      <stop offset="0%" stop-color="#13263b"/>
+      <stop offset="34%" stop-color="#2c445c"/>
+      <stop offset="66%" stop-color="#9e5d56"/>
+      <stop offset="88%" stop-color="#e5a672"/>
+      <stop offset="100%" stop-color="#112030"/>
+    </linearGradient>
+    <radialGradient id="lhSunGlow" cx="0.22" cy="0.28" r="0.52">
+      <stop offset="0%" stop-color="#fff6e2" stop-opacity="0.92"/>
+      <stop offset="22%" stop-color="#f7c487" stop-opacity="0.48"/>
+      <stop offset="56%" stop-color="#d77d62" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#d77d62" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lhLane" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#182a3b"/>
+      <stop offset="100%" stop-color="#0a131d"/>
+    </linearGradient>
+    <linearGradient id="lhArc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6cb7da" stop-opacity="0.2"/>
+      <stop offset="55%" stop-color="#8fd1ee" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#fae2b6" stop-opacity="0.96"/>
+    </linearGradient>
+    <radialGradient id="lhClash" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#fff8e6" stop-opacity="0.95"/>
+      <stop offset="30%" stop-color="#f2b87e" stop-opacity="0.5"/>
+      <stop offset="68%" stop-color="#6cb7da" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#6cb7da" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Sky base & warm northwest sunset halo -->
+  <rect width="960" height="540" fill="url(#lhSky)"/>
+  <rect width="960" height="540" fill="url(#lhSunGlow)"/>
+
+  <!-- Subtle stars in upper-right night sky -->
+  <g fill="#f9f1e5">
+    <circle cx="628" cy="64" r="1.3" opacity="0.58"/>
+    <circle cx="716" cy="46" r="1.1" opacity="0.5"/>
+    <circle cx="798" cy="82" r="1.6" opacity="0.7"/>
+    <circle cx="874" cy="56" r="1.2" opacity="0.56"/>
+    <circle cx="912" cy="118" r="1.3" opacity="0.46"/>
+    <circle cx="546" cy="84" r="1.0" opacity="0.4"/>
+  </g>
+
+  <!-- Northwest sun disc & quiet flat dusk cloud bands -->
+  <circle cx="212" cy="150" r="46" fill="#fff6e2" opacity="0.95"/>
+  <g fill="#f3be91" opacity="0.18">
+    <rect x="64" y="182" width="168" height="7" rx="3.5"/>
+    <rect x="276" y="128" width="142" height="6" rx="3"/>
+    <rect x="312" y="140" width="84" height="5" rx="2.5"/>
+    <rect x="614" y="144" width="174" height="7" rx="3.5"/>
+    <rect x="658" y="157" width="96" height="5" rx="2.5"/>
+  </g>
+
+  <!-- Far parallax: Whispering Forest ridge (left), Crimson Canyon mesa (center), Frost Citadel peaks (right) -->
+  <path d="M0 390V278l72-32 82 22 92-36 74 28 72-46 58-2 26 40 62 12 72-60 54 22 72-82 62 46 68-60 94 74v186z" fill="#684c52" opacity="0.64"/>
+
+  <!-- Mid-far parallax: forested cliffs, canyon viaduct & Frost Citadel spires -->
+  <path d="M0 400V304l54-26 66 20 74-38 78 30 78-16 66-38h44l24 38 74 14 76-52 46 18 56-58 38 22 48-48 48 36 50-24 40 48v162z" fill="#2d4357"/>
+  <!-- Distant Frost Citadel twin watchtowers -->
+  <path d="M776 226v-36l12-18 12 18v36zm34 10v-26l9-14 9 14v26z" fill="#2d4357"/>
+  <rect x="786" y="200" width="4" height="11" rx="2" fill="#82cae6" opacity="0.88"/>
+  <rect x="817" y="216" width="3.5" height="9" rx="1.7" fill="#ebb17a" opacity="0.82"/>
+
+  <!-- Mid-near parallax: pine silhouettes & rocky ridge -->
+  <path d="M0 390V336l84-22 102 20 108-18 122 24 134-18 118 20 124-22 168 28v42z" fill="#1c3042"/>
+  <g fill="#1c3042">
+    <path d="M54 348l18-56 18 56z"/>
+    <path d="M90 350l14-42 14 42z"/>
+    <path d="M148 352l20-52 20 52z"/>
+    <path d="M848 352l18-54 18 54z"/>
+    <path d="M892 356l14-40 14 40z"/>
+  </g>
+
+  <!-- Back low stone wall framing the battle lane -->
+  <rect x="0" y="362" width="960" height="22" fill="#152434"/>
+  <g fill="#21364a">
+    <rect x="16" y="364" width="60" height="8" rx="1"/>
+    <rect x="86" y="364" width="76" height="8" rx="1"/>
+    <rect x="172" y="364" width="64" height="8" rx="1"/>
+    <rect x="246" y="364" width="84" height="8" rx="1"/>
+    <rect x="340" y="364" width="68" height="8" rx="1"/>
+    <rect x="418" y="364" width="74" height="8" rx="1"/>
+    <rect x="502" y="364" width="68" height="8" rx="1"/>
+    <rect x="580" y="364" width="82" height="8" rx="1"/>
+    <rect x="672" y="364" width="64" height="8" rx="1"/>
+    <rect x="746" y="364" width="76" height="8" rx="1"/>
+    <rect x="832" y="364" width="64" height="8" rx="1"/>
+    <rect x="906" y="364" width="46" height="8" rx="1"/>
+  </g>
+  <line x1="0" y1="362.5" x2="960" y2="362.5" stroke="#ebb17a" stroke-opacity="0.34" stroke-width="1.4"/>
+
+  <!-- Battle lane ground -->
+  <rect x="0" y="384" width="960" height="156" fill="url(#lhLane)"/>
+
+  <!-- Long northwest-to-southeast cast shadows -->
+  <ellipse cx="330" cy="434" rx="84" ry="11" fill="#060c14" opacity="0.72"/>
+  <ellipse cx="222" cy="436" rx="52" ry="8" fill="#060c14" opacity="0.56"/>
+  <ellipse cx="734" cy="436" rx="112" ry="14" fill="#060c14" opacity="0.76"/>
+
+  <!-- Support Hero Silhouette (Elementalist with orb staff) -->
+  <g fill="#0d1a27">
+    <path d="M168 432l12-68 18-16 14 14 14 70z"/>
+    <path d="M178 348l20-30 16 28z"/>
+    <circle cx="198" cy="354" r="9.5"/>
+    <line x1="226" y1="334" x2="222" y2="432" stroke="#0d1a27" stroke-width="3.8" stroke-linecap="round"/>
+    <circle cx="227" cy="328" r="7.5" fill="#6cb7da"/>
+    <circle cx="227" cy="328" r="3.6" fill="#f0fbff"/>
+    <path d="M178 348l20-30" stroke="#f5c68e" stroke-opacity="0.72" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Lead Hero Silhouette (Guardian Knight facing right along the lane) -->
+  <g fill="#0a1420">
+    <!-- Flowing battle cape -->
+    <path d="M276 356c-22 12-38 34-44 66l36-12 16-48z"/>
+    <!-- Armored stride legs -->
+    <path d="M280 398l-10 34h14l10-26 12 26h14l-11-34z"/>
+    <!-- Cuirass & angular shoulder pauldrons -->
+    <path d="M270 356l8-6h28l10 8-4 42h-40z"/>
+    <!-- Visored knight helmet & crest plume -->
+    <path d="M281 334a12 12 0 0 1 24 0v14h-24z"/>
+    <path d="M287 324c-12-9-26-8-36 1 13 2 22 6 30 10z"/>
+    <!-- Kite shield -->
+    <path d="M312 358h24v30l-12 18-12-18z"/>
+    <!-- Broadsword raised in arc -->
+    <path d="M300 358l44-44 6 5-43 45z"/>
+    <!-- Warm northwest sun rim-light -->
+    <path d="M281 334a12 12 0 0 1 16-11M300 358l44-44" stroke="#f7cf97" stroke-opacity="0.88" stroke-width="2" stroke-linecap="round"/>
+    <line x1="312" y1="358" x2="312" y2="388" stroke="#f7cf97" stroke-opacity="0.58" stroke-width="1.4"/>
+  </g>
+
+  <!-- Elemental projectile arc & clash glow -->
+  <circle cx="518" cy="346" r="54" fill="url(#lhClash)"/>
+  <path d="M342 332q90-24 176 14" stroke="url(#lhArc)" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M236 328q140-44 282 18" stroke="#6cb7da" stroke-opacity="0.62" stroke-width="1.6" stroke-dasharray="5 6" stroke-linecap="round"/>
+  <g fill="#fae0b4">
+    <circle cx="518" cy="346" r="4"/>
+    <circle cx="502" cy="333" r="2.2" opacity="0.86"/>
+    <circle cx="536" cy="336" r="2" fill="#7bc5e5"/>
+    <circle cx="529" cy="360" r="2.2" opacity="0.78"/>
+    <circle cx="492" cy="354" r="1.8" fill="#dd8779"/>
+  </g>
+
+  <!-- Sculptural Armored Twilight Colossus Boss (architectural silhouettes echoing Kryos / Sunsplitter) -->
+  <g fill="#0a131e">
+    <!-- Stepped greaves & armored feet -->
+    <path d="M668 432l10-64h26l6 64h-18l-6-36-7 36z"/>
+    <path d="M726 432l6-64h28l12 64h-20l-9-36-6 36z"/>
+    <!-- Narrow waist & sweeping armored breastplate -->
+    <path d="M674 370l-14-48 20-34 38-12 38 12 20 34-14 48z"/>
+    <!-- Towering angular crystal/stone shoulder pauldrons -->
+    <path d="M626 306l28-34 24 8-10 42-34-4z"/>
+    <path d="M808 306l-28-34-24 8 10 42 34-4z"/>
+    <!-- Horned crown helm -->
+    <path d="M694 276l-10-34 18 14 16-24 16 24 18-14-10 34z"/>
+    <!-- Forearm thrusting massive stone warhammer / obelisk blade -->
+    <path d="M642 322l-46 34 12 16 44-28z"/>
+    <path d="M584 342l22-18 12 16-14 78h-16l6-64z"/>
+    <!-- Back war-cloak / floating rune shards -->
+    <path d="M776 318l30 18 14 78-38-18z"/>
+    <!-- Glowing visor slit & subtle molten core rune -->
+    <path d="M704 260l10 3 10-3" stroke="#f4c48b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="718,302 724,314 718,326 712,314" fill="#7bc5e5" opacity="0.88"/>
+    <polygon points="718,307 721,314 718,321 715,314" fill="#eef9ff" opacity="0.9"/>
+    <!-- Crisp northwest sunlit rim-light highlights -->
+    <path d="M626 306l28-34M684 242l18 14 16-24M584 342l22-18" stroke="#f5c68e" stroke-opacity="0.65" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Foreground low stone parapet framing the bottom edge -->
+  <path d="M0 540v-54l96 8 112-6 144 10 160-8 152 8 148-10 148 8v44z" fill="#070f17"/>
+</svg>
