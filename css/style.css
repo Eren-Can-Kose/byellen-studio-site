@@ -423,12 +423,57 @@ a:hover {
 
 .hero__subtitle {
   margin: 20px auto 0;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.3em 0.75em;
+  border-radius: 1em;
+  background: rgba(12, 23, 34, 0.86);
   font-family: var(--font-body);
   font-size: clamp(17px, 2.1vw, 22px);
   font-weight: 500;
   letter-spacing: 0.03em;
   color: #f7ece0;
   text-shadow: 0 2px 18px rgba(8, 18, 30, 0.58);
+}
+
+.game-page {
+  width: min(100%, 960px);
+  margin-inline: auto;
+  padding: 110px var(--gutter) 72px;
+}
+
+.game-page .doc {
+  max-width: none;
+  padding: 0;
+  margin-top: 24px;
+}
+
+.game-page__status {
+  margin: 24px 0;
+}
+
+.game-page__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  margin-block: 24px;
+}
+
+.game-page__shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+  gap: 12px;
+  margin: 20px 0 36px;
+  padding: 0;
+  list-style: none;
+}
+
+.game-page__shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
 }
 
 /* Gentle non-hiding hero entrance settle (always readable from frame 0) */
@@ -1572,16 +1617,6 @@ a:hover {
 .doc strong {
   color: var(--ink);
   font-weight: 600;
-}
-
-.draft {
-  margin: 22px 0;
-  padding: 14px 18px;
-  border-radius: var(--radius-sm);
-  border: 1px dashed rgba(235, 177, 122, 0.55);
-  background: rgba(235, 177, 122, 0.08);
-  color: var(--accent-hover);
-  font-size: 15px;
 }
 
 .doc-footer {

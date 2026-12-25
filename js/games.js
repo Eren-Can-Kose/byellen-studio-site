@@ -6,6 +6,7 @@
 var GAMES = [
   {
     id: 'duck-wash',
+    page: 'duck-wash-3d.html',
     status: 'live',
     featured: true,
     icon: 'assets/img/duck-wash/icon.png',
@@ -71,6 +72,7 @@ var GAMES = [
   },
   {
     id: 'lane-heroes',
+    page: 'lane-heroes.html',
     status: 'upcoming',
     icon: 'assets/img/lane-heroes/icon.svg',
     cover: 'assets/img/lane-heroes/cover.svg',
@@ -112,7 +114,7 @@ var GAMES = [
       highlights: [
         {
           title: 'Altı Özgün Kahraman',
-          body: 'Muhafız, İzci, Elementalist, Kâhin, Mekanist ve Yağmacı; her biri 4 aktif skill, 1 ulti ve 4 kademeli yetenek ağacıyla.'
+          body: 'Muhafız, İzci, Elementalist, Kâhin, Mekanist ve Yağmacı; her biri 4 aktif yetenek, 1 özel yetenek ve 4 kademeli yetenek ağacıyla.'
         },
         {
           title: 'Üç Paralaks Bölge',

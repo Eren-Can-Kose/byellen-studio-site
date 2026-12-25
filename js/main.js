@@ -211,11 +211,9 @@
     } else {
       var pending = el('div', 'store-pending-row');
       pending.appendChild(el('p', 'store-pending-text', t(lang, 'store_pending')));
-      var notify = el('a', 'text-link', t(lang, 'store_notify') + ' →');
-      notify.href = '#contact';
-      pending.appendChild(notify);
       metaBar.appendChild(pending);
     }
+    appendGamePageLink(metaBar, feat);
     spotlightEl.appendChild(metaBar);
 
     // Additional live games shelf (renders automatically once a 2nd live game is added)
@@ -252,6 +250,13 @@
         moreGamesWrap.hidden = true;
       }
     }
+  }
+
+  function appendGamePageLink(container, game) {
+    if (!game.page) return;
+    var link = el('a', 'text-link', t(lang, 'game_details') + ' →');
+    link.href = game.page;
+    container.appendChild(link);
   }
 
   function createHorizonArtSvg() {
@@ -378,11 +383,9 @@
           gBtn.addEventListener('click', function () { openGallery(solo, 0); });
           ctaRow.appendChild(gBtn);
         }
-        var follow = el('a', 'text-link', t(lang, 'upcoming_card_cta') + ' →');
-        follow.href = '#contact';
-        ctaRow.appendChild(follow);
-        foot.appendChild(ctaRow);
+        if (ctaRow.childNodes.length) foot.appendChild(ctaRow);
       }
+      appendGamePageLink(foot, solo);
       feature.appendChild(foot);
       horizonList.appendChild(feature);
       return;
