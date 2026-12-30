@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!-- Yayın günü farklıysa iki dildeki tarih de güncellenmeli. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CarpetCleaner — Privacy Policy / Gizlilik Politikası</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 780px; margin: 40px auto; padding: 0 20px; line-height: 1.65; color: #2b1d26; background: #fff; }
+    h1 { color: #c22f64; line-height: 1.2; }
+    h2 { margin-top: 28px; color: #3a2230; border-bottom: 1px solid #3a2230; padding-bottom: 6px; }
+    a { color: #c22f64; }
+    .lang-bar { display: flex; gap: 10px; margin-bottom: 18px; }
+    .lang-bar button { padding: 8px 16px; border: 1px solid #c22f64; background: #fff; color: #c22f64; font-weight: 700; cursor: pointer; }
+    .lang-bar button.active { background: #c22f64; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="lang-bar">
+    <button id="btn-en" class="active" onclick="setLang('en')">English</button>
+    <button id="btn-tr" onclick="setLang('tr')">Türkçe</button>
+  </div>
+
+  <div id="sec-en" lang="en">
+    <h1>CarpetCleaner: Privacy Policy</h1>
+    <p><strong>Effective date:</strong> December 31, 2026 &middot; <strong>Developer:</strong> byEllen Studio</p>
+    <p>This policy covers the game <strong>CarpetCleaner</strong> on Android and iPhone. "We" means byEllen Studio. The game does not collect, send or share personal data.</p>
+
+    <h2>1. What stays on your device</h2>
+    <p>Your progress, coins, washed rugs, items and settings are saved on your device. The game has no account and we run no servers, so we do not receive this data. If backup is turned on in Android, your device may include it in the backup in your Google account; on iPhone, it may be part of your iCloud or computer backup.</p>
+
+    <h2>2. What the game does not have</h2>
+    <p>There are no ads, in-app purchases, analytics or tracking. The game works offline and does not ask for your location, contacts, camera, microphone or photos.</p>
+
+    <h2>3. App stores</h2>
+    <p>Google Play and the App Store may process information about downloads and crashes under their own policies: <a href="https://policies.google.com/privacy">Google privacy policy</a>, <a href="https://www.apple.com/legal/privacy/">Apple privacy policy</a>.</p>
+
+    <h2>4. Deleting your data</h2>
+    <p>Uninstalling the game removes its data from your device. A copy may remain in your Google or iCloud backup until you delete it.</p>
+
+    <h2>5. Children</h2>
+    <p>CarpetCleaner is intended for players aged 13 and over and is not directed at children under 13. It collects no personal information from anyone.</p>
+
+    <h2>6. Changes</h2>
+    <p>If this policy changes, we will publish the new version here and update the date at the top.</p>
+
+    <h2>7. Contact</h2>
+    <p>byEllen Studio: <a href="mailto:erencankose12@gmail.com">erencankose12@gmail.com</a></p>
+  </div>
+
+  <div id="sec-tr" lang="tr" style="display:none;">
+    <h1>CarpetCleaner: Gizlilik Politikası</h1>
+    <p><strong>Yürürlük tarihi:</strong> 31 Aralık 2026 &middot; <strong>Geliştirici:</strong> byEllen Studio</p>
+    <p>Bu politika, <strong>CarpetCleaner</strong> oyununun Android ve iPhone sürümleri içindir. "Biz", byEllen Studio demektir. Oyun kişisel veri toplamaz, göndermez ve paylaşmaz.</p>
+
+    <h2>1. Cihazınızda kalanlar</h2>
+    <p>İlerlemeniz, jetonlarınız, yıkadığınız halılar, eşyalarınız ve ayarlarınız cihazınızda saklanır. Oyunda hesap yoktur ve sunucumuz yoktur; bu veriler bize ulaşmaz. Android'de yedekleme açıksa cihazınız bu verileri Google hesabınızdaki yedeğe ekleyebilir; iPhone'da iCloud ya da bilgisayar yedeğinizde yer alabilir.</p>
+
+    <h2>2. Oyunda olmayanlar</h2>
+    <p>Reklam, uygulama içi satın alma, analiz ve takip yoktur. Oyun internetsiz çalışır; konum, rehber, kamera, mikrofon ya da fotoğraf izni istemez.</p>
+
+    <h2>3. Uygulama mağazaları</h2>
+    <p>Google Play ve App Store, indirme ve kilitlenme bilgilerini kendi politikaları kapsamında işleyebilir: <a href="https://policies.google.com/privacy">Google gizlilik politikası</a>, <a href="https://www.apple.com/legal/privacy/">Apple gizlilik politikası</a>.</p>
+
+    <h2>4. Verilerinizi silmek</h2>
+    <p>Oyunu kaldırmak verileri cihazınızdan siler. Google ya da iCloud yedeğinizdeki kopya siz silene kadar kalabilir.</p>
+
+    <h2>5. Çocuklar</h2>
+    <p>CarpetCleaner 13 yaş ve üzeri oyuncular içindir, 13 yaş altındaki çocuklara yönelik değildir. Hiç kimseden kişisel bilgi toplamaz.</p>
+
+    <h2>6. Değişiklikler</h2>
+    <p>Bu politika değişirse yeni sürümü burada yayınlar ve en üstteki tarihi güncelleriz.</p>
+
+    <h2>7. İletişim</h2>
+    <p>byEllen Studio: <a href="mailto:erencankose12@gmail.com">erencankose12@gmail.com</a></p>
+  </div>
+
+  <script>
+    function setLang(l) {
+      document.documentElement.lang = l;
+      document.getElementById('sec-en').style.display = l === 'en' ? 'block' : 'none';
+      document.getElementById('sec-tr').style.display = l === 'tr' ? 'block' : 'none';
+      document.getElementById('btn-en').classList.toggle('active', l === 'en');
+      document.getElementById('btn-tr').classList.toggle('active', l === 'tr');
+    }
+  </script>
+</body>
+</html>
